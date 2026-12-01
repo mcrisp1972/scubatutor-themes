@@ -86,13 +86,12 @@ export function Edit( props ) {
 		( select ) => {
 			if ( externalImage ) {
 				return imageUrl ? { source_url: imageUrl } : undefined;
+			} else if ( isHeroVariation && ! sideImage.id ) {
+				return select( 'core' ).getEntityRecord( 'postType', 'attachment', featuredImage );
 			}
-			const imageId = sideImage.id ? sideImage.id : featuredImage;
-			return imageId
-				? select( 'core' ).getEntityRecord( 'postType', 'attachment', imageId )
-				: undefined;
+			return sideImage;
 		},
-		[ featuredImage, sideImage, externalImage, imageUrl ]
+		[ externalImage, isHeroVariation, sideImage, imageUrl, featuredImage ]
 	);
 
 	const showFocalPointControl =
@@ -134,7 +133,7 @@ export function Edit( props ) {
 		<div { ...blockProps }>
 			<InspectorControls group="settings">
 				<PanelBody title="Media" initialOpen={ true }>
-					{ mediaType === 'image' && (
+					{ mediaType === 'image' && ! isHeroVariation && (
 						<ToggleControl
 							label="External Image?"
 							checked={ externalImage }
@@ -152,6 +151,7 @@ export function Edit( props ) {
 									sideImage: {
 										id: value.id,
 										source_url: value.url,
+										caption: value.caption,
 									},
 								} );
 							} }
@@ -233,7 +233,7 @@ export function Edit( props ) {
 							} }
 						/>
 					) }
-					{ imageLayout === 'inner' && (
+					{ imageLayout === 'inner' && ! isHeroVariation && (
 						<ToggleControl
 							label="Show Caption"
 							checked={ showCaption }
@@ -453,7 +453,7 @@ export function Edit( props ) {
 									} }
 									value={ imageCaption }
 									allowedFormats={ [] }
-									placeholder={ imageObject?.caption?.raw || 'Caption...' }
+									placeholder={ imageObject?.caption || 'Caption...' }
 									onChange={ ( value ) => {
 										setAttributes( {
 											imageCaption: value,

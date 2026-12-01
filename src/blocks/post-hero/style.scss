@@ -102,32 +102,6 @@
 			background: var(--wp--custom--color--body);
 		}
 
-		&.--twitter {
-			mask-image: url(@capitola-svgs/social/fa-x-twitter.svg);
-		}
-
-		&.--facebook {
-			mask-image: url(@capitola-svgs/social/fa-facebook-f.svg);
-		}
-
-		&.--youtube {
-			mask-image: url(@capitola-svgs/social/fa-youtube.svg);
-		}
-
-		&.--instagram {
-			mask-image: url(@capitola-svgs/social/fa-instagram.svg);
-		}
-
-		&.--pinterest {
-			mask-image: url(@capitola-svgs/social/fa-pinterest-p.svg);
-		}
-
-		&.--tiktok {
-			mask-image: url(@capitola-svgs/social/fa-tiktok.svg);
-		}
-
-		&.--linkedin {
-			mask-image: url(@capitola-svgs/social/fa-linkedin-in.svg);
-		}
+		@include social-icons;
 	}
 }
