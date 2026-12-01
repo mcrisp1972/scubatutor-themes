@@ -32,6 +32,9 @@ $wrapper_attributes = get_block_wrapper_attributes(
 					case 'linkedin':
 						$social_link = 'https://www.linkedin.com/shareArticle?mini=true&url=' . rawurlencode( get_permalink() ) . '&title=' . rawurlencode( get_the_title() ) . '&summary=' . rawurlencode( get_the_excerpt() ) . '&source=' . rawurlencode( get_home_url() );
 						break;
+					case 'bluesky':
+						$social_link = 'https://bsky.app/intent/compose?text=' . rawurlencode( get_permalink() );
+						break;
 				}
 			}
 			if ( $social_link ) :

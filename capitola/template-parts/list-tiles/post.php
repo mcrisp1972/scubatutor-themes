@@ -2,13 +2,17 @@
 
 use function Capitola\Helpers\String_Helpers\get_post_term_name;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! isset( $args['attributes']['postType'] ) ) {
 	$args['attributes']['postType'] = get_post_type();
 }
 
-$excerpt = get_the_excerpt();
-
-$category_name = get_post_term_name( get_the_ID() );
+$excerpt       = get_the_excerpt();
+$category_name = apply_filters( 'capitola_listing_tile_category', get_post_term_name( get_the_ID() ), get_the_ID() );
+$subtitle      = apply_filters( 'capitola_listing_tile_subtitle', '', get_the_ID() );
 
 ?>
 <li class="capitola-result swiper-slide">
@@ -28,6 +32,11 @@ $category_name = get_post_term_name( get_the_ID() );
 					<<?php echo tag_escape( $args['attributes']['titleTag'] ); ?> class="capitola-result__thumb-title --hl-s">
 						<?php echo esc_html( get_the_title() ); ?>
 					</<?php echo tag_escape( $args['attributes']['titleTag'] ); ?>>
+					<?php if ( $subtitle ) : ?>
+						<div class="capitola-result__thumb-subtitle --text-s">
+							<?php echo $subtitle; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						</div>
+					<?php endif; ?>
 				<?php endif; ?>
 				<?php if ( $args['attributes']['ctaText'] && 'image' === $args['conditionals']['ctaLocation'] ) : ?>
 					<span class="capitola-result__thumb-cta --cta --tertiary" aria-hidden="true">
@@ -49,6 +58,11 @@ $category_name = get_post_term_name( get_the_ID() );
 					<<?php echo tag_escape( $args['attributes']['titleTag'] ); ?> class="capitola-result__title --hl-s">
 						<?php echo esc_html( get_the_title() ); ?>
 					</<?php echo tag_escape( $args['attributes']['titleTag'] ); ?> >
+					<?php if ( $subtitle ) : ?>
+						<div class="capitola-result__subtitle --text-s">
+							<?php echo $subtitle; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						</div>
+					<?php endif; ?>
 					<?php
 				endif;
 				if ( $excerpt && $args['conditionals']['showExcerpt'] ) :

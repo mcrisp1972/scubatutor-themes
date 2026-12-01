@@ -191,6 +191,12 @@ function add_options_page() {
 						'type'   => 'checkbox',
 					),
 					array(
+						'label'  => 'Bluesky',
+						'name'   => 'capitola_social_shares[bluesky]',
+						'option' => array( 'capitola_social_shares', 'bluesky' ),
+						'type'   => 'checkbox',
+					),
+					array(
 						'label'  => 'LinkedIn',
 						'name'   => 'capitola_social_shares[linkedin]',
 						'option' => array( 'capitola_social_shares', 'linkedin' ),
@@ -240,6 +246,13 @@ function add_options_page() {
 						'label'  => 'Pinterest',
 						'name'   => 'capitola_social_links[pinterest]',
 						'option' => array( 'capitola_social_links', 'pinterest' ),
+						'type'   => 'text',
+						'size'   => 'full',
+					),
+					array(
+						'label'  => 'Bluesky',
+						'name'   => 'capitola_social_links[bluesky]',
+						'option' => array( 'capitola_social_links', 'bluesky' ),
 						'type'   => 'text',
 						'size'   => 'full',
 					),
