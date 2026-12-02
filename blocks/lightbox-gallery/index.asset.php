@@ -12,5 +12,5 @@
 		'wp-html-entities',
 		'wp-keycodes'
 	),
-	'version' => 'd9b23f7cad555b629186'
+	'version' => '2d8a0f26a731fcaba672'
 );

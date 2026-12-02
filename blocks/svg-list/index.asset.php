@@ -7,5 +7,5 @@
 		'wp-element',
 		'wp-server-side-render'
 	),
-	'version' => '424038950de65903c6cd'
+	'version' => 'b730441d8c8758147577'
 );
