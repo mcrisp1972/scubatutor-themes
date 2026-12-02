@@ -60,7 +60,7 @@ $wrapper_attributes = get_block_wrapper_attributes(
 	<nav class="wp-block-capitola-nav__background alignfull is-layout-constrained has-global-padding  --theme-<?php echo esc_attr( $attributes['colorTheme'] ); ?>" aria-label="Main Navigation">
 		<div class="wp-block-capitola-nav__grid alignwide">
 			<?php if ( ! empty( $logo_object ) ) : ?>
-				<?php if ( str_starts_with( $logo_object['sizes']['medium']['mime-type'], 'image/svg' ) && ! $attributes['useLogoColor'] ) : ?>
+				<?php if ( str_starts_with( array_first( $logo_object['sizes'] )['mime-type'], 'image/svg' ) && ! $attributes['useLogoColor'] ) : ?>
 					<a class="wp-block-capitola-nav__logo --has-svg-mask js-trapMobile" href="<?php echo esc_url( get_home_url() ); ?>" style="aspect-ratio: <?php echo esc_attr( $logo_object['width'] . '/' . $logo_object['height'] ); ?>;--wp--custom--nav--mask-image: url(<?php echo esc_url( wp_get_attachment_image_url( $attributes['logo'], 'medium' ) ); ?>);" aria-label="home">
 						<img src="<?php echo esc_url( wp_get_attachment_image_url( $attributes['logo'], 'medium' ) ); ?>" class="custom-logo" alt="<?php echo esc_attr( get_bloginfo( 'name', 'display' ) ); ?>" height="<?php echo esc_attr( $logo_object['height'] ); ?>" width="<?php echo esc_attr( $logo_object['width'] ); ?>"/>
 					</a>

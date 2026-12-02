@@ -261,7 +261,6 @@
 				repeat: no-repeat;
 				size: contain;
 			}
-
 			background: var(--wp--custom--color--link);
 			height: 100%;
 			transition: background-color var(--wp--custom--transitions--default);
@@ -278,10 +277,7 @@
 
 		@include mq("large") {
 			grid-column: 1;
-
-			&.--has-svg-mask {
-				height: calc(100% - (var(--wp--preset--spacing--x-small) * 2));
-			}
+			height: calc(100% - (var(--wp--preset--spacing--x-small) * 2));
 		}
 
 		img {
@@ -315,7 +311,7 @@
 			padding: 0;
 			height: 100%;
 			z-index: unset;
-
+			grid-column: 2;
 			justify: {
 				items: end;
 				content: end;
