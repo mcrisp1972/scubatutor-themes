@@ -511,7 +511,7 @@ export function Edit( props ) {
 							value={ frontImage.id }
 							onChange={ ( value ) => {
 								setAttributes( {
-									rearImage: {
+									frontImage: {
 										id: value.id,
 										source_url: value.url,
 									},
