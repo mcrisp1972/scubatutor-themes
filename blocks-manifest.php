@@ -5060,7 +5060,7 @@ return array(
 			),
 			'gridAspectRatio' => array(
 				'type' => 'string',
-				'default' => '1'
+				'default' => 'square'
 			),
 			'rearImage' => array(
 				'type' => 'object',
