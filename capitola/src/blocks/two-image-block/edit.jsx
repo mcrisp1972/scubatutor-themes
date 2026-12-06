@@ -48,13 +48,20 @@ function ImageCard( {
 		<figure
 			className={ `${ className }` }
 			style={ {
-				borderRadius: `var(--wp--preset--border-radius--${ radius } )`,
 				'--wp--custom--image-height': height,
 				'--wp--custom--image-width': width,
 				'--wp--custom--object-position': focalPoint,
 			} }
 		>
-			{ image?.source_url ? <img src={ image?.source_url } alt="" /> : <PlaceholderImage /> }
+			{ image?.source_url ? (
+				<img
+					src={ image?.source_url }
+					style={ { borderRadius: `var(--wp--preset--border-radius--${ radius } )` } }
+					alt=""
+				/>
+			) : (
+				<PlaceholderImage />
+			) }
 			{ showCaption && (
 				<RichText
 					tagName="figcaption"

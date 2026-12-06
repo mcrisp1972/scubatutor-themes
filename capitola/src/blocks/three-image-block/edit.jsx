@@ -43,7 +43,6 @@ function ImageCard( {
 		<figure
 			className={ `${ className }` }
 			style={ {
-				borderRadius: `var(--wp--preset--border-radius--${ radius } )`,
 				'--wp--custom--image-top-pos': topPos,
 				'--wp--custom--image-left-pos': leftPos,
 				'--wp--custom--image-height': height,
@@ -51,7 +50,15 @@ function ImageCard( {
 				'--wp--custom--object-position': focalPoint,
 			} }
 		>
-			{ image?.source_url ? <img src={ image?.source_url } alt="" /> : <PlaceholderImage /> }
+			{ image?.source_url ? (
+				<img
+					src={ image?.source_url }
+					alt=""
+					style={ { borderRadius: `var(--wp--preset--border-radius--${ radius } )` } }
+				/>
+			) : (
+				<PlaceholderImage />
+			) }
 		</figure>
 	);
 }
