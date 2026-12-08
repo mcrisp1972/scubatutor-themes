@@ -81,37 +81,39 @@ $wrapper_attributes = get_block_wrapper_attributes(
 						</form>
 					</div>
 				</div>
-				<ul class="wp-block-capitola-nav__utility-menu">
-					<?php foreach ( $attributes['utilityLinks'] as $item ) : ?>
-						<?php if ( ! empty( $item['link']['url'] ) ) : ?>
+				<?php if ( $attributes['showUtilityMenu'] ) : ?>
+					<ul class="wp-block-capitola-nav__utility-menu">
+						<?php foreach ( $attributes['utilityLinks'] as $item ) : ?>
+							<?php if ( ! empty( $item['link']['url'] ) ) : ?>
+								<li class="wp-block-capitola-nav__utility-menu-item">
+									<a class="wp-block-capitola-nav__utility-menu-item-link" href="<?php echo esc_url( $item['link']['url'] ); ?>"<?php echo ( ! empty( $item['link']['opensInNewtab'] ) ? ' target="_blank"' : '' ); ?>><?php echo esc_html( $item['title'] ); ?></a>
+								</li>
+							<?php endif; ?>
+						<?php endforeach; ?>
+						<?php if ( $attributes['showPhoneLink'] ) : ?>
 							<li class="wp-block-capitola-nav__utility-menu-item">
-								<a class="wp-block-capitola-nav__utility-menu-item-link" href="<?php echo esc_url( $item['link']['url'] ); ?>"<?php echo ( ! empty( $item['link']['opensInNewtab'] ) ? ' target="_blank"' : '' ); ?>><?php echo esc_html( $item['title'] ); ?></a>
+								<a href="tel:<?php echo esc_attr( phone_link_number( $contact_phone ) ); ?>" class="wp-block-capitola-nav__utility-menu-item-link --phone"><?php echo esc_html( $contact_phone ); ?></a>
 							</li>
 						<?php endif; ?>
-					<?php endforeach; ?>
-					<?php if ( $attributes['showPhoneLink'] ) : ?>
-						<li class="wp-block-capitola-nav__utility-menu-item">
-							<a href="tel:<?php echo esc_attr( phone_link_number( $contact_phone ) ); ?>" class="wp-block-capitola-nav__utility-menu-item-link --phone"><?php echo esc_html( $contact_phone ); ?></a>
-						</li>
-					<?php endif; ?>
-					<?php if ( $attributes['showAccountIcon'] && CAPITOLA_WOO_ACTIVE ) : ?>
-						<li class="wp-block-capitola-nav__utility-menu-item">
-							<a href="<?php echo esc_url( $myaccount_page_url ); ?>" class="wp-block-capitola-nav__utility-menu-item-link --account">Account</a>
-						</li>
-					<?php endif; ?>
-					<?php if ( $attributes['showCartIcon'] && CAPITOLA_WOO_ACTIVE && ( ! is_cart() && ! is_checkout() && WC()->cart->get_cart_contents_count() ) ) : ?>
-						<li class="wp-block-capitola-nav__utility-menu-item">
-							<?php
-								echo render_block( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-									array(
-										'blockName' => 'woocommerce/mini-cart',
-										'attrs'     => array(),
-									)
-								);
-							?>
-						</li>
-					<?php endif; ?>
-				</ul>
+						<?php if ( $attributes['showAccountIcon'] && CAPITOLA_WOO_ACTIVE ) : ?>
+							<li class="wp-block-capitola-nav__utility-menu-item">
+								<a href="<?php echo esc_url( $myaccount_page_url ); ?>" class="wp-block-capitola-nav__utility-menu-item-link --account">Account</a>
+							</li>
+						<?php endif; ?>
+						<?php if ( $attributes['showCartIcon'] && CAPITOLA_WOO_ACTIVE && ( ! is_cart() && ! is_checkout() && WC()->cart->get_cart_contents_count() ) ) : ?>
+							<li class="wp-block-capitola-nav__utility-menu-item">
+								<?php
+									echo render_block( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+										array(
+											'blockName' => 'woocommerce/mini-cart',
+											'attrs'     => array(),
+										)
+									);
+								?>
+							</li>
+						<?php endif; ?>
+					</ul>
+				<?php endif; ?>
 				<ul class="wp-block-capitola-nav__menu-items" data-wp-on--click="actions.toggleSubmenu">
 					<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<li class="wp-block-capitola-nav__menu-item">

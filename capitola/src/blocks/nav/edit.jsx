@@ -24,6 +24,7 @@ export function Edit( props ) {
 	const {
 		logo,
 		useLogoColor,
+		showUtilityMenu,
 		showAccountIcon,
 		showCartIcon,
 		showPhoneLink,
@@ -132,85 +133,111 @@ export function Edit( props ) {
 					/>
 				</PanelBody>
 				<PanelBody title="Utility Icon Links" initialOpen={ true }>
-					{ ( () => {
-						if ( wooActive === null ) {
-							return <Spinner />;
-						} else if ( wooActive ) {
-							return (
-								<>
-									<ToggleControl
-										label="Show Account Link"
-										checked={ showAccountIcon }
-										onChange={ ( value ) => {
-											setAttributes( {
-												showAccountIcon: value,
-											} );
-										} }
-									/>
-									<ToggleControl
-										label="Show Cart Link"
-										checked={ showCartIcon }
-										onChange={ ( value ) => {
-											setAttributes( {
-												showCartIcon: value,
-											} );
-										} }
-										help="Cart link only shows if there are itemns in the cart."
-									/>
-								</>
-							);
-						}
-						return <></>;
-					} )() }
 					<ToggleControl
-						label="Show Phone Link"
-						checked={ showPhoneLink }
-						onChange={ ( state ) => {
-							setAttributes( { showPhoneLink: state } );
-						} }
-						help={
-							themeOptions?.capitola_contact.phone
-								? ''
-								: 'Link will not appear unless you enter a contact phone number in the theme options.'
-						}
-					/>
-				</PanelBody>
-				<PanelBody title="Utility Links" initialOpen={ false }>
-					<Repeater
-						props={ props }
-						attribute="utilityLinks"
-						label="Link"
-						pluralLabel="Links"
-						newObject={ {
-							title: '',
-							link: {},
-						} }
-						fields={ ( index ) => {
-							const attribute = 'utilityLinks';
-							return [
-								<TextControl
-									key="title"
-									label="Link Text"
-									value={ props.attributes.utilityLinks[ index ].title }
-									onChange={ ( value ) => {
-										repeaterOnChange( attribute, 'title', value, index, props );
-									} }
-								/>,
-								<LinkSelect
-									key="link"
-									label="Link"
-									value={ props.attributes.utilityLinks[ index ].link }
-									onChange={ ( value ) => {
-										repeaterOnChange( attribute, 'link', value, index, props );
-									} }
-									onRemove={ () => {
-										repeaterOnChange( attribute, 'link', {}, index, props );
-									} }
-								/>,
-							];
+						label="Show Utility Menu"
+						checked={ showUtilityMenu }
+						onChange={ ( value ) => {
+							setAttributes( {
+								showUtilityMenu: value,
+							} );
 						} }
 					/>
+					{ showUtilityMenu &&
+						( () => {
+							if ( wooActive === null ) {
+								return <Spinner />;
+							} else if ( wooActive ) {
+								return (
+									<>
+										<ToggleControl
+											label="Show Account Link"
+											checked={ showAccountIcon }
+											onChange={ ( value ) => {
+												setAttributes( {
+													showAccountIcon: value,
+												} );
+											} }
+										/>
+										<ToggleControl
+											label="Show Cart Link"
+											checked={ showCartIcon }
+											onChange={ ( value ) => {
+												setAttributes( {
+													showCartIcon: value,
+												} );
+											} }
+											help="Cart link only shows if there are itemns in the cart."
+										/>
+									</>
+								);
+							}
+							return <></>;
+						} )() }
+					{ showUtilityMenu && (
+						<ToggleControl
+							label="Show Phone Link"
+							checked={ showPhoneLink }
+							onChange={ ( state ) => {
+								setAttributes( { showPhoneLink: state } );
+							} }
+							help={
+								themeOptions?.capitola_contact.phone
+									? ''
+									: 'Link will not appear unless you enter a contact phone number in the theme options.'
+							}
+						/>
+					) }
 				</PanelBody>
+				{ showUtilityMenu && (
+					<PanelBody title="Utility Links" initialOpen={ false }>
+						<Repeater
+							props={ props }
+							attribute="utilityLinks"
+							label="Link"
+							pluralLabel="Links"
+							newObject={ {
+								title: '',
+								link: {},
+							} }
+							fields={ ( index ) => {
+								const attribute = 'utilityLinks';
+								return [
+									<TextControl
+										key="title"
+										label="Link Text"
+										value={ props.attributes.utilityLinks[ index ].title }
+										onChange={ ( value ) => {
+											repeaterOnChange(
+												attribute,
+												'title',
+												value,
+												index,
+												props
+											);
+										} }
+									/>,
+									<LinkSelect
+										key="link"
+										label="Link"
+										value={ props.attributes.utilityLinks[ index ].link }
+										onChange={ ( value ) => {
+											repeaterOnChange(
+												attribute,
+												'link',
+												value,
+												index,
+												props
+											);
+										} }
+										onRemove={ () => {
+											repeaterOnChange( attribute, 'link', {}, index, props );
+										} }
+									/>,
+								];
+							} }
+						/>
+					</PanelBody>
+				) }
 				<ColorThemePanel props={ props } />
 			</InspectorControls>
 			<nav
@@ -245,41 +272,43 @@ export function Edit( props ) {
 					) }
 					{ ( isExample || ! logo ) && <div className="wp-block-capitola-nav__logo" /> }
 					<div className="wp-block-capitola-nav__menu">
-						<ul className="wp-block-capitola-nav__utility-menu">
-							{ utilityLinks.map( ( item, index ) => {
-								return (
-									<li
-										key={ index }
-										className="wp-block-capitola-nav__utility-menu-item"
-									>
-										<div className="wp-block-capitola-nav__utility-menu-item-link">
-											{ item.title }
+						{ showUtilityMenu && (
+							<ul className="wp-block-capitola-nav__utility-menu">
+								{ utilityLinks.map( ( item, index ) => {
+									return (
+										<li
+											key={ index }
+											className="wp-block-capitola-nav__utility-menu-item"
+										>
+											<div className="wp-block-capitola-nav__utility-menu-item-link">
+												{ item.title }
+											</div>
+										</li>
+									);
+								} ) }
+								{ wooActive && showAccountIcon && (
+									<li className="wp-block-capitola-nav__utility-menu-item">
+										<div className="wp-block-capitola-nav__utility-menu-item-link --account">
+											Account
 										</div>
 									</li>
-								);
-							} ) }
-							{ wooActive && showAccountIcon && (
-								<li className="wp-block-capitola-nav__utility-menu-item">
-									<div className="wp-block-capitola-nav__utility-menu-item-link --account">
-										Account
-									</div>
-								</li>
-							) }
-							{ wooActive && showCartIcon && (
-								<li className="wp-block-capitola-nav__utility-menu-item">
-									<div className="wp-block-capitola-nav__utility-menu-item-link --cart">
-										Cart
-									</div>
-								</li>
-							) }
-							{ showPhoneLink && themeOptions?.capitola_contact.phone && (
-								<li className="wp-block-capitola-nav__utility-menu-item">
-									<div className="wp-block-capitola-nav__utility-menu-item-link --phone">
-										{ themeOptions.capitola_contact.phone }
-									</div>
-								</li>
-							) }
-						</ul>
+								) }
+								{ wooActive && showCartIcon && (
+									<li className="wp-block-capitola-nav__utility-menu-item">
+										<div className="wp-block-capitola-nav__utility-menu-item-link --cart">
+											Cart
+										</div>
+									</li>
+								) }
+								{ showPhoneLink && themeOptions?.capitola_contact.phone && (
+									<li className="wp-block-capitola-nav__utility-menu-item">
+										<div className="wp-block-capitola-nav__utility-menu-item-link --phone">
+											{ themeOptions.capitola_contact.phone }
+										</div>
+									</li>
+								) }
+							</ul>
+						) }
 						<div { ...innerBlocksProps }>
 							{ children }
 							<div className="wp-block-capitola-nav__search-trigger" />

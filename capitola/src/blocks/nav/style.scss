@@ -322,7 +322,7 @@
 				transition: grid-template-rows var(--wp--custom--transitions--default);
 			}
 
-			.--sticky-nav.--shrink-utility & {
+			.--sticky-nav.--shrink-utility:has(.wp-block-capitola-nav__utility-menu) & {
 				grid-template-rows: 0fr auto;
 			}
 		}
