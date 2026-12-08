@@ -2340,6 +2340,10 @@ return array(
 				'type' => 'boolean',
 				'default' => true
 			),
+			'showUtilityMenu' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
 			'utilityLinks' => array(
 				'type' => 'array',
 				'default' => array(

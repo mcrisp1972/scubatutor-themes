@@ -39,6 +39,10 @@
       "type": "boolean",
       "default": true
     },
+    "showUtilityMenu": {
+      "type": "boolean",
+      "default": true
+    },
     "utilityLinks": {
       "type": "array",
       "default": []
