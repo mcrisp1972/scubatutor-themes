@@ -48,6 +48,12 @@ export function Edit( props ) {
 		[ logo ]
 	);
 
+	const scrolledStyleHelps = {
+		'--sticky-nav': 'The nav will stick to the top of the page when scrolled.',
+		'--shrink-utility': 'The utility menu will shrink when scrolled.',
+		'--scroll-up-reveal': 'The nav will scroll into view when the page is scrolled up.',
+	};
+
 	const blockProps = useBlockProps( {
 		className: 'alignfull',
 		style: {
@@ -105,18 +111,26 @@ export function Edit( props ) {
 				</PanelBody>
 				<PanelBody title="Animations" initialOpen={ true }>
 					<RadioControl
-						label="Sticky Style"
+						label="Scrolled Style"
 						selected={ stickyStyle }
 						options={ [
+							{
+								label: 'Sticky',
+								value: '--sticky-nav',
+							},
 							{
 								label: 'Shrink Utility',
 								value: '--shrink-utility',
 							},
-							{ label: 'Reveal Down', value: '--reveal-down' },
+							{
+								label: 'Scroll Up Reveal',
+								value: '--scroll-up-reveal',
+							},
 						] }
 						onChange={ ( value ) => {
 							setAttributes( { stickyStyle: value } );
 						} }
+						help={ scrolledStyleHelps[ stickyStyle ] }
 					/>
 					<RangeControl
 						label="Dropdown Speed"
@@ -315,9 +329,9 @@ export function Edit( props ) {
 						</div>
 					</div>
 					<button className="wp-block-capitola-nav__hamburger" type="button">
-						<div className="burger-line"></div>
-						<div className="burger-line"></div>
-						<div className="burger-line"></div>
+						<div className="wp-block-capitola-nav__burger-line"></div>
+						<div className="wp-block-capitola-nav__burger-line"></div>
+						<div className="wp-block-capitola-nav__burger-line"></div>
 					</button>
 				</div>
 			</nav>

@@ -49,7 +49,7 @@
 		},
 		"stickyStyle": {
 			"type": "string",
-			"default": "--reveal-down"
+			"default": "--sticky-nav"
 		},
 		"dropdownSpeed": {
 			"type": "number",
