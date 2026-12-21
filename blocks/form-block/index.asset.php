@@ -13,5 +13,5 @@
 		'wp-keycodes',
 		'wp-primitives'
 	),
-	'version' => '8a99272ce7ff77c33067'
+	'version' => '0e36308849e94e56581b'
 );

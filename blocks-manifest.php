@@ -2352,7 +2352,7 @@ return array(
 			),
 			'stickyStyle' => array(
 				'type' => 'string',
-				'default' => '--reveal-down'
+				'default' => '--sticky-nav'
 			),
 			'dropdownSpeed' => array(
 				'type' => 'number',

@@ -5,5 +5,5 @@
 		'wp-blocks',
 		'wp-components'
 	),
-	'version' => 'cd730373e41ce635ca81'
+	'version' => 'f32a6b6926018567c615'
 );

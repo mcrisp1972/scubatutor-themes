@@ -31,16 +31,16 @@ if ( CAPITOLA_WOO_ACTIVE ) {
 
 $wrapper_attributes = get_block_wrapper_attributes(
 	array(
-		'class'                       => $attributes['stickyStyle'] . ' --theme-' . $attributes['colorTheme'],
-		'style'                       => '--wp--custom--nav--dropdown-speed: ' . $attributes['dropdownSpeed'] . 's;',
-		'data-wp-interactive'         => 'capitola-nav',
-		'data-wp-init'                => 'callbacks.init',
-		'data-wp-on-window--resize'   => 'actions.handleResize',
-		'data-wp-on-document--scroll' => 'actions.handleScroll',
-		'data-wp-class----sticky-nav' => 'state.isSticky',
-		'data-wp-class----is-shown'   => 'state.mobileNavOpen',
-		'data-wp-on--keydown'         => 'actions.handleFocusTrapKeydown',
-		'data-wp-watch'               => 'callbacks.watchMobileNavOpen',
+		'class'                        => $attributes['stickyStyle'] . ' --theme-' . $attributes['colorTheme'],
+		'style'                        => '--wp--custom--nav--dropdown-speed: ' . $attributes['dropdownSpeed'] . 's;',
+		'data-wp-interactive'          => 'capitola-nav',
+		'data-wp-init'                 => 'callbacks.init',
+		'data-wp-on-window--resize'    => 'actions.handleResize',
+		'data-wp-on-document--scroll'  => 'actions.handleScroll',
+		'data-wp-class----is-scrolled' => 'state.isScrolled',
+		'data-wp-class----is-shown'    => 'state.mobileNavOpen',
+		'data-wp-on--keydown'          => 'actions.handleFocusTrapKeydown',
+		'data-wp-watch'                => 'callbacks.watchMobileNavOpen',
 	)
 );
 
@@ -122,9 +122,9 @@ $wrapper_attributes = get_block_wrapper_attributes(
 				</ul>
 			</div>
 			<button class="wp-block-capitola-nav__hamburger js-trapMobile" type="button" aria-label="toggle navigation" data-wp-on--click="actions.toggleMobileNav" data-wp-class----is-active="state.mobileNavOpen">
-				<span class="burger-line"></span>
-				<span class="burger-line"></span>
-				<span class="burger-line"></span>
+				<span class="wp-block-capitola-nav__burger-line"></span>
+				<span class="wp-block-capitola-nav__burger-line"></span>
+				<span class="wp-block-capitola-nav__burger-line"></span>
 			</button>
 		</div>
 	</nav>
