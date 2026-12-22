@@ -45,7 +45,7 @@ const { state } = store( 'capitola-nav', {
 		showBanner: ! cookies.getCookie( 'hide_banner' ),
 		searchOpen: false,
 		isMobile: false,
-		isSticky: false,
+		isScrolled: false,
 		mobileNavOpen: false,
 		openSubmenuId: null,
 		get mobileMenuInert() {
@@ -81,8 +81,7 @@ const { state } = store( 'capitola-nav', {
 		handleScroll() {
 			const alertHeight = cache.alertBar?.offsetHeight ?? 0;
 			const stickyThreshold = 100;
-
-			state.isSticky = window.pageYOffset >= stickyThreshold + alertHeight;
+			state.isScrolled = window.pageYOffset >= stickyThreshold + alertHeight;
 		},
 		toggleMobileNav() {
 			state.mobileNavOpen = ! state.mobileNavOpen;

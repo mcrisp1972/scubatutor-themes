@@ -369,7 +369,16 @@ export function Edit( props ) {
 						<AspectRatioToolbar
 							props={ props }
 							attribute="imageRatio"
-							options={ [ '16-9', '3-2', '4-3', 'square', 'full' ] }
+							options={ [
+								'16-9',
+								'3-2',
+								'4-3',
+								'square',
+								'3-4',
+								'2-3',
+								'9-16',
+								'full',
+							] }
 						/>
 					) }
 				</ToolbarGroup>

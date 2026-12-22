@@ -21,11 +21,10 @@ registerBlockType( metadata, {
 					attributes = {
 						...attributes,
 						frontImage: attributes.sideImage,
-						frontImageShowCaption: attributes.showCaption,
 						frontImageCaption: attributes.imageCaption,
 						frontImageRadius: attributes.imageRadius,
 					};
-					return createBlock( 'two-image-block', attributes, innerBlocks );
+					return createBlock( 'capitola/two-image-block', attributes, innerBlocks );
 				},
 			},
 			{
@@ -35,11 +34,9 @@ registerBlockType( metadata, {
 					attributes = {
 						...attributes,
 						frontImage: attributes.sideImage,
-						frontImageShowCaption: attributes.showCaption,
-						frontImageCaption: attributes.imageCaption,
 						frontImageRadius: attributes.imageRadius,
 					};
-					return createBlock( 'three-image-block', attributes, innerBlocks );
+					return createBlock( 'capitola/three-image-block', attributes, innerBlocks );
 				},
 			},
 		],
