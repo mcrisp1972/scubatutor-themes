@@ -2350,7 +2350,7 @@ return array(
 					
 				)
 			),
-			'stickyStyle' => array(
+			'scrolledStyle' => array(
 				'type' => 'string',
 				'default' => '--sticky-nav'
 			),
