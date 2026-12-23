@@ -29,7 +29,7 @@ export function Edit( props ) {
 		showCartIcon,
 		showPhoneLink,
 		utilityLinks,
-		stickyStyle,
+		scrolledStyle,
 		dropdownSpeed,
 		colorTheme,
 		isExample,
@@ -112,7 +112,7 @@ export function Edit( props ) {
 				<PanelBody title="Animations" initialOpen={ true }>
 					<RadioControl
 						label="Scrolled Style"
-						selected={ stickyStyle }
+						selected={ scrolledStyle }
 						options={ [
 							{
 								label: 'Sticky',
@@ -128,9 +128,9 @@ export function Edit( props ) {
 							},
 						] }
 						onChange={ ( value ) => {
-							setAttributes( { stickyStyle: value } );
+							setAttributes( { scrolledStyle: value } );
 						} }
-						help={ scrolledStyleHelps[ stickyStyle ] }
+						help={ scrolledStyleHelps[ scrolledStyle ] }
 					/>
 					<RangeControl
 						label="Dropdown Speed"

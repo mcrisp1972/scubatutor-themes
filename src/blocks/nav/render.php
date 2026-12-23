@@ -31,7 +31,7 @@ if ( CAPITOLA_WOO_ACTIVE ) {
 
 $wrapper_attributes = get_block_wrapper_attributes(
 	array(
-		'class'                        => $attributes['stickyStyle'] . ' --theme-' . $attributes['colorTheme'],
+		'class'                        => $attributes['scrolledStyle'] . ' --theme-' . $attributes['colorTheme'],
 		'style'                        => '--wp--custom--nav--dropdown-speed: ' . $attributes['dropdownSpeed'] . 's;',
 		'data-wp-interactive'          => 'capitola-nav',
 		'data-wp-init'                 => 'callbacks.init',

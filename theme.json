@@ -396,6 +396,10 @@
 			},
 			"swiperButton": {
 				"size": "32px"
+			},
+			"zindex": {
+				"nav": "10",
+				"modal": "20"
 			}
 		},
 		"blocks": {

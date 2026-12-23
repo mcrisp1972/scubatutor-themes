@@ -47,7 +47,7 @@
 			"type": "array",
 			"default": []
 		},
-		"stickyStyle": {
+		"scrolledStyle": {
 			"type": "string",
 			"default": "--sticky-nav"
 		},
