@@ -278,8 +278,6 @@ header:has(.--sticky-nav, .--shrink-utility, .--scroll-up-reveal) {
 			display: grid;
 			position: static;
 			overflow: visible;
-			clip-path: unset;
-			grid-template-rows: auto;
 			grid-template-rows: 1fr auto;
 			padding: 0;
 			height: 100%;
@@ -559,7 +557,6 @@ header:has(.--sticky-nav, .--shrink-utility, .--scroll-up-reveal) {
 			inset: var(--wp-admin--admin-bar--height, 0) 0 0 0;
 			z-index: 1;
 			background: var(--wp--custom--color--bg);
-			transition: clip-path 0.5s ease-in;
 			padding: 0;
 			height: 0;
 			opacity: 0;
