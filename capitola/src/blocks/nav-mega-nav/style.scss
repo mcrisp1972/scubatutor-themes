@@ -37,7 +37,7 @@
 
 		@include mq("large") {
 			position: absolute;
-			inset: 80px 0 auto 50%;
+			inset: var(--wp--custom--nav--height) 0 auto 50%;
 			width: 100dvw;
 			transform: translateX(-50%);
 			background: var(--wp--custom--color--bg);
