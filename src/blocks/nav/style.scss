@@ -1,35 +1,39 @@
 @use "@capitola/styles/abstracts" as *;
-
-header:has(.--sticky-nav, .--shrink-utility, .--scroll-up-reveal) {
-	position: sticky;
-	top: var(--wp-admin--admin-bar--height, 0);
-	z-index: var(--wp--custom--zindex--nav);
-}
+@use "sass:map";
 
 .wp-block-capitola-nav {
 	--wp--custom--nav--dropdown-speed: 0.2s;
 	--wp--custom--nav--link-font-size: #{to-rem(20px)};
-	position: relative;
+	position: fixed;
 	height: 0;
 	width: 100%;
+	z-index: var(--wp--custom--zindex--nav);
+	top: var(--wp-admin--admin-bar--height, 0);
+	transition: top 0.2s, transform 1s;
 
 	@include mq("large") {
 		--wp--custom--nav--link-font-size: #{to-rem(16px)};
 	}
 
-	&.--shrink-utility {
-		position: fixed;
-		top: var(--wp-admin--admin-bar--height, 0);
+	&.--scroll-up-reveal {
+		transform: translateY(0);
+
+		&.--is-scrolled {
+			transform: translateY(calc(var(--wp--custom--nav--height) * -1));
+
+			&.--is-scrolled-up {
+				transform: translateY(0);
+			}
+		}
 	}
 
-	&.--is-scrolled.--scroll-up-reveal {
-		position: fixed;
-		top: calc(var(--wp--custom--nav--height) * -1);
-		transform: translateY(var(--wp--custom--nav--height));
-		transition: transform 1s;
+	body.admin-bar & {
 
-		@include mq("sticky-admin-bar") {
-			margin-top: var(--wp-admin--admin-bar--height, 0);
+		@media (max-width: map.get($breakpoints, "small")) {
+
+			&.--is-scrolled {
+				top: 0;
+			}
 		}
 	}
 
@@ -110,6 +114,7 @@ header:has(.--sticky-nav, .--shrink-utility, .--scroll-up-reveal) {
 	&__background {
 		background: var(--wp--custom--color--bg);
 		height: var(--wp--custom--nav--height);
+		transition: height var(--wp--custom--transitions--default);
 	}
 
 	&__grid {
@@ -141,10 +146,6 @@ header:has(.--sticky-nav, .--shrink-utility, .--scroll-up-reveal) {
 			order: 0;
 			flex-flow: row;
 			padding: 0;
-
-			.--is-scrolled.--scroll-up-reveal & {
-				display: none;
-			}
 
 			.--shrink-utility & {
 				overflow: hidden;

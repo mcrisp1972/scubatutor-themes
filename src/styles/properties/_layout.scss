@@ -7,5 +7,9 @@
 	@include mq("large") {
 		--wp--custom--nav--height: 80px;
 		--wp--custom--anchor-menu-height: 60px;
+
+		&:has(.wp-block-capitola-nav.--shrink-utility.--is-scrolled) {
+			--wp--custom--nav--height: 50px;
+		}
 	}
 }

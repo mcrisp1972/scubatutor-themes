@@ -46,8 +46,10 @@ const { state } = store( 'capitola-nav', {
 		searchOpen: false,
 		isMobile: false,
 		isScrolled: false,
+		isScrolledUp: true,
 		mobileNavOpen: false,
 		openSubmenuId: null,
+		lastScrollY: 0,
 		get mobileMenuInert() {
 			return state.isMobile && ! state.mobileNavOpen;
 		},
@@ -81,7 +83,20 @@ const { state } = store( 'capitola-nav', {
 		handleScroll() {
 			const alertHeight = cache.alertBar?.offsetHeight ?? 0;
 			const stickyThreshold = 100;
-			state.isScrolled = window.pageYOffset >= stickyThreshold + alertHeight;
+			const currentScrollY = window.pageYOffset;
+			const scrollThreshold = stickyThreshold + alertHeight;
+
+			state.isScrolled = currentScrollY >= scrollThreshold;
+
+			if ( cache.navBlock?.classList.contains( '--scroll-up-reveal' ) ) {
+				if ( currentScrollY < state.lastScrollY ) {
+					state.isScrolledUp = true;
+				} else if ( currentScrollY > scrollThreshold ) {
+					state.isScrolledUp = false;
+				}
+			}
+
+			state.lastScrollY = currentScrollY;
 		},
 		toggleMobileNav() {
 			state.mobileNavOpen = ! state.mobileNavOpen;
