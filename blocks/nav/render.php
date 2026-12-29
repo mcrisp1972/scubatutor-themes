@@ -31,16 +31,17 @@ if ( CAPITOLA_WOO_ACTIVE ) {
 
 $wrapper_attributes = get_block_wrapper_attributes(
 	array(
-		'class'                        => $attributes['scrolledStyle'] . ' --theme-' . $attributes['colorTheme'],
-		'style'                        => '--wp--custom--nav--dropdown-speed: ' . $attributes['dropdownSpeed'] . 's;',
-		'data-wp-interactive'          => 'capitola-nav',
-		'data-wp-init'                 => 'callbacks.init',
-		'data-wp-on-window--resize'    => 'actions.handleResize',
-		'data-wp-on-document--scroll'  => 'actions.handleScroll',
-		'data-wp-class----is-scrolled' => 'state.isScrolled',
-		'data-wp-class----is-shown'    => 'state.mobileNavOpen',
-		'data-wp-on--keydown'          => 'actions.handleFocusTrapKeydown',
-		'data-wp-watch'                => 'callbacks.watchMobileNavOpen',
+		'class'                           => $attributes['scrolledStyle'] . ' --theme-' . $attributes['colorTheme'],
+		'style'                           => '--wp--custom--nav--dropdown-speed: ' . $attributes['dropdownSpeed'] . 's;',
+		'data-wp-interactive'             => 'capitola-nav',
+		'data-wp-init'                    => 'callbacks.init',
+		'data-wp-on-window--resize'       => 'actions.handleResize',
+		'data-wp-on-document--scroll'     => 'actions.handleScroll',
+		'data-wp-class----is-scrolled'    => 'state.isScrolled',
+		'data-wp-class----is-scrolled-up' => 'state.isScrolledUp',
+		'data-wp-class----is-shown'       => 'state.mobileNavOpen',
+		'data-wp-on--keydown'             => 'actions.handleFocusTrapKeydown',
+		'data-wp-watch'                   => 'callbacks.watchMobileNavOpen',
 	)
 );
 
